@@ -8,10 +8,12 @@ const statusLabel: Record<Product['status'], string> = {
 }
 
 export function ProductCard({ product }: { product: Product }) {
+  const displayUrl = product.url?.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
   const content = (
     <>
       <span className="product-glyph" aria-hidden="true">
-        <ProductGlyph name={product.icon} />
+        <ProductGlyph name={product.icon} size={product.featured ? 28 : 22} />
       </span>
 
       <div className="product-body">
@@ -23,6 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         </div>
         <p className="product-description">{product.description}</p>
+        {product.featured && displayUrl ? <p className="product-url">{displayUrl}</p> : null}
       </div>
 
       <span
@@ -34,10 +37,12 @@ export function ProductCard({ product }: { product: Product }) {
     </>
   )
 
+  const featuredClass = product.featured ? ' product--featured' : ''
+
   if (product.url) {
     return (
       <a
-        className="product product--link"
+        className={`product product--link${featuredClass}`}
         href={product.url}
         target="_blank"
         rel="noopener noreferrer"
@@ -50,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="product" aria-label={`${product.name} is on build`}>
+    <article className={`product${featuredClass}`} aria-label={`${product.name} is on build`}>
       {content}
     </article>
   )

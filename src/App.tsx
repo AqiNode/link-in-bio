@@ -1,10 +1,13 @@
 import { products, platforms } from './data'
 import { PlatformGrid } from './components/PlatformGrid'
 import { ProductCard } from './components/ProductCard'
+import { ArrowUpRight, ProductGlyph } from './components/icons'
+import { trackOutbound } from './lib/analytics'
 
 const year = new Date().getFullYear()
 const liveProducts = products.filter((product) => product.status === 'available').length
 const buildingProducts = products.length - liveProducts
+const featuredProduct = products.find((product) => product.featured) ?? products[0]
 
 export default function App() {
   return (
@@ -51,12 +54,27 @@ export default function App() {
 
             <p className="signal" role="status">
               <span className="signal-dot" aria-hidden="true" />
-              <span>Now building</span>
+              <span>Live now</span>
               <span className="signal-separator" aria-hidden="true">
                 /
               </span>
-              <span className="signal-product">Plorpy</span>
+              <span className="signal-product">Pingix</span>
             </p>
+
+            {featuredProduct.url ? (
+              <a
+                className="hero-cta"
+                href={featuredProduct.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackOutbound('hero:pingix', featuredProduct.url!)}
+              >
+                <ProductGlyph name={featuredProduct.icon} size={18} />
+                <span>Try Pingix free</span>
+                <ArrowUpRight size={16} />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
           </section>
 
           <section className="section" aria-labelledby="products-title">
@@ -99,6 +117,28 @@ export default function App() {
           <p>Building Now, Shaping What&rsquo;s Next.</p>
         </footer>
       </div>
+
+      {featuredProduct.url ? (
+        <a
+          className="pingix-bar"
+          href={featuredProduct.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Try Pingix free — website audits for search and AI (opens in a new tab)"
+          onClick={() => trackOutbound('sticky:pingix', featuredProduct.url!)}
+        >
+          <span className="pingix-bar-glyph" aria-hidden="true">
+            <ProductGlyph name={featuredProduct.icon} size={20} />
+          </span>
+          <span className="pingix-bar-text">
+            <span className="pingix-bar-name">Pingix</span>
+            <span className="pingix-bar-tagline">Free audits for search &amp; AI</span>
+          </span>
+          <span className="pingix-bar-action" aria-hidden="true">
+            <ArrowUpRight size={18} />
+          </span>
+        </a>
+      ) : null}
     </>
   )
 }

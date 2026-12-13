@@ -8,6 +8,8 @@ export interface Product {
   status: ProductStatus
   url?: string
   icon: ProductIcon
+  /** Featured products render large at the top of the list with accent emphasis. */
+  featured?: boolean
 }
 
 export type PlatformIcon = 'x' | 'github' | 'globe'
@@ -22,19 +24,20 @@ export interface Platform {
 
 export const products: Product[] = [
   {
+    id: 'pingix',
+    name: 'Pingix',
+    description: 'Website audits for search and AI. Can search and AI find your site?',
+    status: 'available',
+    url: 'https://pingix.aqinode.click',
+    icon: 'pingix',
+    featured: true,
+  },
+  {
     id: 'plorpy',
     name: 'Plorpy',
     description: 'An agentic web development and growth platform.',
     status: 'building',
     icon: 'plorpy',
-  },
-  {
-    id: 'pingix',
-    name: 'Pingix',
-    description: 'Help AI discover and understand your website.',
-    status: 'available',
-    url: 'https://pingix.aqinode.click',
-    icon: 'pingix',
   },
   {
     id: 'aqidesign',
