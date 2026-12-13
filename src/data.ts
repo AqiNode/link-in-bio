@@ -28,7 +28,7 @@ export const products: Product[] = [
     name: 'Pingix',
     description: 'Website audits for search and AI. Can search and AI find your site?',
     status: 'available',
-    url: 'https://pingix.aqinode.click',
+    url: 'https://pingix.aqinode.com.ng',
     icon: 'pingix',
     featured: true,
   },

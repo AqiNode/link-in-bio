@@ -33,7 +33,7 @@ Create visually consistent, clickable product cards.
 
 **Pingix**
 - Description: Help AI discover and understand your website.
-- URL: https://pingix.aqinode.click
+- URL: https://pingix.aqinode.com.ng
 - Status: Available.
 
 **AqiDesign**
