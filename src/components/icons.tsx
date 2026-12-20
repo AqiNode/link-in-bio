@@ -50,6 +50,42 @@ export function ProductGlyph({
     )
   }
 
+  if (name === 'relayr') {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+        {...strokeProps}
+      >
+        <circle cx="12" cy="12" r="2.75" />
+        <circle cx="4.5" cy="5" r="1.75" />
+        <circle cx="19.5" cy="5" r="1.75" />
+        <circle cx="4.5" cy="19" r="1.75" />
+        <circle cx="19.5" cy="19" r="1.75" />
+        <path d="M10 10 6 6.5M14 10l4-3.5M10 14l-4 3.5M14 14l4 3.5" />
+      </svg>
+    )
+  }
+
+  if (name === 'aqilink') {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+        {...strokeProps}
+      >
+        <path d="M10.5 13.5a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66L11.5 6.84" />
+        <path d="M13.5 10.5a4 4 0 0 0-5.66 0L5 13.34a4 4 0 0 0 5.66 5.66l1.83-1.83" />
+      </svg>
+    )
+  }
+
   return (
     <svg
       width={size}

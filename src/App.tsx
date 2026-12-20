@@ -6,7 +6,8 @@ import { trackOutbound } from './lib/analytics'
 
 const year = new Date().getFullYear()
 const liveProducts = products.filter((product) => product.status === 'available').length
-const buildingProducts = products.length - liveProducts
+const buildingProducts = products.filter((product) => product.status === 'building').length
+const experimentProducts = products.filter((product) => product.status === 'experiment').length
 const featuredProduct = products.find((product) => product.featured) ?? products[0]
 
 export default function App() {
@@ -86,7 +87,8 @@ export default function App() {
                 Products
               </h2>
               <span className="section-meta">
-                {liveProducts} live &middot; {buildingProducts} in build
+                {liveProducts} live &middot; {buildingProducts} on build &middot;{' '}
+                {experimentProducts} experiment
               </span>
             </div>
 

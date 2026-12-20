@@ -5,6 +5,7 @@ import { ArrowUpRight, ProductGlyph } from './icons'
 const statusLabel: Record<Product['status'], string> = {
   available: 'Available',
   building: 'On build',
+  experiment: 'Experiment',
 }
 
 export function ProductCard({ product }: { product: Product }) {
@@ -55,7 +56,14 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className={`product${featuredClass}`} aria-label={`${product.name} is on build`}>
+    <article
+      className={`product${featuredClass}`}
+      aria-label={
+        product.status === 'building'
+          ? `${product.name} is on build`
+          : `${product.name} is an experiment`
+      }
+    >
       {content}
     </article>
   )

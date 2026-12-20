@@ -1,5 +1,5 @@
-export type ProductIcon = 'plorpy' | 'pingix' | 'aqidesign'
-export type ProductStatus = 'available' | 'building'
+export type ProductIcon = 'plorpy' | 'pingix' | 'relayr' | 'aqilink'
+export type ProductStatus = 'available' | 'building' | 'experiment'
 
 export interface Product {
   id: string
@@ -26,7 +26,7 @@ export const products: Product[] = [
   {
     id: 'pingix',
     name: 'Pingix',
-    description: 'Website audits for search and AI. Can search and AI find your site?',
+    description: 'Website audits for search and AI. Free up to 10 pages, no card required. Pro from $5/month.',
     status: 'available',
     url: 'https://pingix.aqinode.com.ng',
     icon: 'pingix',
@@ -35,16 +35,24 @@ export const products: Product[] = [
   {
     id: 'plorpy',
     name: 'Plorpy',
-    description: 'An agentic web development and growth platform.',
+    description: 'Type an idea. Get a real site. On build, early access only.',
     status: 'building',
     icon: 'plorpy',
   },
   {
-    id: 'aqidesign',
-    name: 'AqiDesign',
-    description: 'Design infra for agents and humans.',
+    id: 'relayr',
+    name: 'Relayr',
+    description: 'Pick the job, not the provider. OpenAI-compatible AI gateway in development.',
     status: 'building',
-    icon: 'aqidesign',
+    icon: 'relayr',
+  },
+  {
+    id: 'aqilink',
+    name: 'Aqilink',
+    description: 'Plug coding-agent sessions into each other. Open source.',
+    status: 'experiment',
+    url: 'https://github.com/AqiNode/aqilink',
+    icon: 'aqilink',
   },
 ]
 
